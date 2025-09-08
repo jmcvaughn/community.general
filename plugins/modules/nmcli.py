@@ -2242,11 +2242,13 @@ class Nmcli(object):
         result_str += route['ip']
         if route.get('next_hop') is not None:
             result_str += ' ' + route['next_hop']
+        if route.get('src') is not None:
+            result_str += ' src=' + route['src']
         if route.get('metric') is not None:
             result_str += ' ' + str(route['metric'])
 
         for attribute, value in sorted(route.items()):
-            if attribute not in ('ip', 'next_hop', 'metric') and value is not None:
+            if attribute not in ('ip', 'next_hop', 'metric', 'src') and value is not None:
                 result_str += ' {0}={1}'.format(attribute, str(value).lower())
 
         return result_str
@@ -2656,6 +2658,7 @@ def main():
                                       ip=dict(type='str', required=True),
                                       next_hop=dict(type='str'),
                                       metric=dict(type='int'),
+                                      src=dict(type='str'),
                                       table=dict(type='int'),
                                       tos=dict(type='int'),
                                       cwnd=dict(type='int'),
@@ -2686,6 +2689,7 @@ def main():
                                       ip=dict(type='str', required=True),
                                       next_hop=dict(type='str'),
                                       metric=dict(type='int'),
+                                      src=dict(type='str'),
                                       table=dict(type='int'),
                                       cwnd=dict(type='int'),
                                       mtu=dict(type='int'),
